@@ -1,0 +1,12 @@
+regime,country,valid_from,valid_to,basis,note
+EU261,IS,2005-02-17,,EEA Joint Committee Decision No 171/2004 (OJ L 133 26.5.2005); EEA compliance date 17 Feb 2005 (EFTA EEA-Lex 32004R0261),
+EU261,LI,2005-02-17,,EEA Joint Committee Decision No 171/2004 (OJ L 133 26.5.2005); EEA compliance date 17 Feb 2005 (EFTA EEA-Lex 32004R0261),
+EU261,NO,2005-02-17,,EEA Joint Committee Decision No 171/2004 (OJ L 133 26.5.2005); EEA compliance date 17 Feb 2005 (EFTA EEA-Lex 32004R0261),
+EU261,CH,2006-12-01,,Annex to the EU-Switzerland Air Transport Agreement (consolidated text 02002A0430(02)-20241101 lists Regulation 261/2004),Start date taken as Decision No 1/2006 of the Air Transport Committee (in force 1 Dec 2006); not confirmed from the decision text. Flights before 2007 need review
+EU261,GB,2020-02-01,2021-01-01,Withdrawal Agreement Art. 127: EU law applied to and in the UK until the end of the transition period (31 Dec 2020),UK flights before 2021 are judged as EU flights; UK airlines were Community carriers then
+EU261,GP,2005-02-17,,TFEU Arts 349 and 355(1): outermost region where the Treaties apply,Guadeloupe
+EU261,GF,2005-02-17,,TFEU Arts 349 and 355(1): outermost region where the Treaties apply,French Guiana
+EU261,MQ,2005-02-17,,TFEU Arts 349 and 355(1): outermost region where the Treaties apply,Martinique
+EU261,RE,2005-02-17,,TFEU Arts 349 and 355(1): outermost region where the Treaties apply,Réunion
+EU261,YT,2014-01-01,,TFEU Art. 349; outermost region from 1 Jan 2014 (European Council Decision 2012/419/EU),Mayotte
+UK261,GB,2021-01-01,,"Regulation (EC) No 261/2004 as retained in UK law and amended by S.I. 2019/278, in force at the end of the transition period (legislation.gov.uk/eur/2004/261)",Northern Ireland included; the Crown Dependencies (JE GG IM) and Gibraltar are not part of the UK and are not covered here

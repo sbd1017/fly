@@ -1,0 +1,61 @@
+zone,country,valid_from,valid_to,basis,note
+SCHENGEN,BE,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,
+SCHENGEN,DE,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,
+SCHENGEN,ES,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,Canary Islands included; Ceuta and Melilla have special arrangements
+SCHENGEN,FR,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,European France only; overseas departments have their own country codes
+SCHENGEN,LU,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,
+SCHENGEN,NL,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,European Netherlands only
+SCHENGEN,PT,1995-03-26,,Schengen Implementing Convention in force 26 Mar 1995,Azores and Madeira included
+SCHENGEN,IT,1997-10-26,,Checks lifted at airports 26 Oct 1997 (land 1 Apr 1998),
+SCHENGEN,AT,1997-12-01,,Checks lifted at airports 1 Dec 1997 (land 1 Apr 1998),
+SCHENGEN,GR,2000-03-26,,Schengen acquis applied 26 Mar 2000,
+SCHENGEN,DK,2001-03-25,,Nordic states joined 25 Mar 2001,Faroe Islands and Greenland are outside (own country codes)
+SCHENGEN,FI,2001-03-25,,Nordic states joined 25 Mar 2001,
+SCHENGEN,IS,2001-03-25,,Nordic states joined 25 Mar 2001,
+SCHENGEN,NO,2001-03-25,,Nordic states joined 25 Mar 2001,Svalbard is outside (own country code SJ)
+SCHENGEN,SE,2001-03-25,,Nordic states joined 25 Mar 2001,
+SCHENGEN,CZ,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,EE,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,HU,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,LT,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,LV,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,MT,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,PL,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,SI,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,SK,2007-12-21,,Council Decision 2007/801/EC (air borders from 30 Mar 2008),
+SCHENGEN,CH,2008-12-12,,Council Decision 2008/903/EC (air borders from 29 Mar 2009),
+SCHENGEN,LI,2011-12-19,,Council Decision 2011/842/EU,
+SCHENGEN,HR,2023-01-01,,Council Decision (EU) 2022/2451 (air borders from 26 Mar 2023),
+SCHENGEN,BG,2024-03-31,,Council Decision (EU) 2024/210 (land borders from 1 Jan 2025 by Decision (EU) 2024/3212),
+SCHENGEN,RO,2024-03-31,,Council Decision (EU) 2024/210 (land borders from 1 Jan 2025 by Decision (EU) 2024/3212),
+SCHENGEN,MC,1995-03-26,,De facto: no border checks with France,Not a member; entered only through France
+SCHENGEN,SM,1997-10-26,,De facto: no border checks with Italy,Not a member; entered only through Italy
+SCHENGEN,VA,1997-10-26,,De facto: no border checks with Italy,Not a member; entered only through Italy
+EU,BE,1958-01-01,,Treaty of Rome,
+EU,DE,1958-01-01,,Treaty of Rome,
+EU,FR,1958-01-01,,Treaty of Rome,
+EU,IT,1958-01-01,,Treaty of Rome,
+EU,LU,1958-01-01,,Treaty of Rome,
+EU,NL,1958-01-01,,Treaty of Rome,
+EU,DK,1973-01-01,,Accession 1973,
+EU,IE,1973-01-01,,Accession 1973,
+EU,GB,1973-01-01,2020-02-01,Accession 1973; withdrawal 31 Jan 2020,valid_to is the first day outside
+EU,GR,1981-01-01,,Accession 1981,
+EU,ES,1986-01-01,,Accession 1986,
+EU,PT,1986-01-01,,Accession 1986,
+EU,AT,1995-01-01,,Accession 1995,
+EU,FI,1995-01-01,,Accession 1995,
+EU,SE,1995-01-01,,Accession 1995,
+EU,CY,2004-05-01,,Accession 2004,
+EU,CZ,2004-05-01,,Accession 2004,
+EU,EE,2004-05-01,,Accession 2004,
+EU,HU,2004-05-01,,Accession 2004,
+EU,LT,2004-05-01,,Accession 2004,
+EU,LV,2004-05-01,,Accession 2004,
+EU,MT,2004-05-01,,Accession 2004,
+EU,PL,2004-05-01,,Accession 2004,
+EU,SI,2004-05-01,,Accession 2004,
+EU,SK,2004-05-01,,Accession 2004,
+EU,BG,2007-01-01,,Accession 2007,
+EU,RO,2007-01-01,,Accession 2007,
+EU,HR,2013-07-01,,Accession 2013,

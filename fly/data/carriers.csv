@@ -1,0 +1,31 @@
+iata,name,licence_country,valid_from,valid_to,basis,note
+AY,Finnair,FI,,,Operating licence state (not yet checked against the official register),
+LH,Lufthansa,DE,,,Operating licence state (not yet checked against the official register),
+CL,Lufthansa CityLine,DE,,,Operating licence state (not yet checked against the official register),
+EN,Air Dolomiti,IT,,,Operating licence state (not yet checked against the official register),
+EW,Eurowings,DE,,,Operating licence state (not yet checked against the official register),
+4Y,Discover Airlines,DE,,,Operating licence state (not yet checked against the official register),
+DE,Condor,DE,,,Operating licence state (not yet checked against the official register),
+OS,Austrian Airlines,AT,,,Operating licence state (not yet checked against the official register),
+LX,Swiss,CH,,,Operating licence state (not yet checked against the official register),Swiss carriers count as Community carriers for EU261 under the EU-Switzerland agreement; whether they do for UK261 is not settled here
+SN,Brussels Airlines,BE,,,Operating licence state (not yet checked against the official register),
+KL,KLM,NL,,,Operating licence state (not yet checked against the official register),
+AF,Air France,FR,,,Operating licence state (not yet checked against the official register),
+IB,Iberia,ES,,,Operating licence state (not yet checked against the official register),
+VY,Vueling,ES,,,Operating licence state (not yet checked against the official register),
+TP,TAP Air Portugal,PT,,,Operating licence state (not yet checked against the official register),
+EI,Aer Lingus,IE,,,Operating licence state (not yet checked against the official register),
+FR,Ryanair DAC,IE,,,Operating licence state (not yet checked against the official register),FR flight numbers may be operated by other Ryanair group airlines: check the operating carrier
+RK,Ryanair UK,GB,,,Operating licence state (not yet checked against the official register),
+LO,LOT Polish Airlines,PL,,,Operating licence state (not yet checked against the official register),
+BT,airBaltic,LV,,,Operating licence state (not yet checked against the official register),
+W6,Wizz Air Hungary,HU,,,Operating licence state (not yet checked against the official register),
+W9,Wizz Air UK,GB,,,Operating licence state (not yet checked against the official register),
+DY,Norwegian Air Shuttle,NO,,,Operating licence state (not yet checked against the official register),
+D8,Norwegian Air Sweden,SE,,,Operating licence state (not yet checked against the official register),
+BA,British Airways,GB,,,Operating licence state (not yet checked against the official register),
+U2,easyJet UK,GB,,,Operating licence state (not yet checked against the official register),U2 flight numbers may be operated by easyJet Europe (EC): check the operating carrier
+EC,easyJet Europe,AT,,,Operating licence state (not yet checked against the official register),
+LS,Jet2.com,GB,,,Operating licence state (not yet checked against the official register),
+JU,Air Serbia,RS,,,Operating licence state (not yet checked against the official register),Not an EU or UK carrier
+TK,Turkish Airlines,TR,,,Operating licence state (not yet checked against the official register),Not an EU or UK carrier

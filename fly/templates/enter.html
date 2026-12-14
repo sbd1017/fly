@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b12">
+<title>Fly</title>
+<link rel="icon" href="{{ u('/static/entrance/icon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ u('/static/entrance/enter.css') }}?v={{ V }}">
+</head>
+<body>
+<main class="gate">
+  <svg class="globe" viewBox="0 0 400 400" aria-hidden="true">
+    <circle cx="200" cy="200" r="180"/>
+    <ellipse cx="200" cy="200" rx="60" ry="180"/><ellipse cx="200" cy="200" rx="120" ry="180"/>
+    <line x1="20" y1="200" x2="380" y2="200"/>
+    <ellipse cx="200" cy="200" rx="180" ry="62"/><ellipse cx="200" cy="200" rx="180" ry="124"/>
+    <path class="arc" d="M110 250 Q 190 90 300 150"/>
+    <circle class="pin" cx="110" cy="250" r="4"/><circle class="pin" cx="300" cy="150" r="4"/>
+  </svg>
+  <div class="mark">
+    <p class="kicker">TRAVEL LOG</p>
+    <h1>Fly</h1>
+  </div>
+  <form method="post" action="{{ u('/enter') }}" class="phrase" autocomplete="off">
+    <label for="phrase">Phrase</label>
+    <input id="phrase" name="phrase" type="password" autocomplete="current-password" required autofocus maxlength="256" spellcheck="false">
+    <button type="submit">Enter</button>
+    {% if miss %}<p class="miss" role="alert">Not recognised.</p>{% endif %}
+  </form>
+</main>
+</body>
+</html>

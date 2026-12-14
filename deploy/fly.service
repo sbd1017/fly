@@ -1,0 +1,51 @@
+[Unit]
+Description=Fly travel log and Schengen calculator
+After=network.target
+
+[Service]
+Type=simple
+User=fly
+Group=fly
+WorkingDirectory=/opt/fly
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=FLY_ENV=production
+Environment=FLY_HOST=127.0.0.1
+Environment=FLY_PORT=8784
+Environment=FLY_DATA_DIR=/opt/fly/var
+Environment=FLY_PUBLIC_ORIGINS=https://example.com
+ExecStart=/opt/fly/.venv/bin/python -m fly.serve
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/fly/var
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+# Reached only by nginx on this host; it talks to nothing (no map tiles, no flight APIs, no analytics).
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+MemoryMax=768M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

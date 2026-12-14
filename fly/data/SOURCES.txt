@@ -1,0 +1,8 @@
+Built 2026-10-20 by tools/build_reference.py
+airports.csv  OurAirports (public domain) https://davidmegginson.github.io/ourairports-data/ ; tz from coordinates (timezonefinder)
+countries.csv OurAirports countries (public domain)
+airlines.csv  OpenFlights airlines.dat (Open Database License, https://openflights.org/data)
+comp_territories.csv  Where EU261 and UK261 apply, with dates; each row names its legal basis (see docs/COMPENSATION.md). Written by hand 2026-10-20.
+carriers.csv  Airline licensing state for EU261/UK261 carrier tests. Written by hand 2026-10-20 from general knowledge, NOT yet checked
+              against the official registers (EU: national licensing authorities under Reg. 1008/2008; UK: CAA operating licence holders).
+              You can override it per flight. Treat any conclusion that depends on a carrier row as provisional.

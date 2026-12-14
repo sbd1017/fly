@@ -1,0 +1,18 @@
+[Unit]
+Description=Fly: daily consistent SQLite backup (var/backups, keep 30)
+
+[Service]
+Type=oneshot
+User=fly
+Group=fly
+WorkingDirectory=/opt/fly
+Environment=FLY_ENV=production
+Environment=FLY_DATA_DIR=/opt/fly/var
+ExecStart=/opt/fly/.venv/bin/python -m fly.cli backup --keep 30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/fly/var
+IPAddressDeny=any
