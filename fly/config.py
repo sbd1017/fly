@@ -34,6 +34,8 @@ class Settings:
     # phrase entrance, which stays closed while no phrase is set.
     site_auth: bool = False
     site_auth_key_file: Path | None = None
+    # Public demo mode: made-up data only (python -m fly.cli demo-seed), no sign-in, and nothing can be changed.
+    demo: bool = False
 
     def site_auth_key(self) -> str | None:
         candidates = []
@@ -87,4 +89,8 @@ def load_settings() -> Settings:
     s.site_auth = env.get("FLY_SITE_AUTH", "0") == "1"
     if env.get("FLY_SITE_AUTH_KEY_FILE"):
         s.site_auth_key_file = Path(env["FLY_SITE_AUTH_KEY_FILE"])
+    s.demo = env.get("FLY_DEMO", "0") == "1"
+    if s.demo:
+        s.site_auth = False
+        s.session_absolute_hours = 12
     return s

@@ -55,6 +55,7 @@ Environment variables read by `fly/config.py`:
 | `FLY_PUBLIC_ORIGINS` | none | comma-separated origins allowed to send POST requests, e.g. `https://example.com` |
 | `FLY_SECURE_COOKIES` | `1` | always on in production |
 | `FLY_SITE_AUTH`, `FLY_SITE_AUTH_KEY_FILE` | off | trust a login done by the reverse proxy instead of the passphrase (below) |
+| `FLY_DEMO` | off | public demo: no sign-in, nothing can be changed, only opens a database seeded by `fly.cli demo-seed` |
 
 ### Using your proxy's login instead of the passphrase
 

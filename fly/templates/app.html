@@ -15,6 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
+{% if DEMO %}<p class="demo-note">Demo with a made-up traveller, reset every night. Look around and try the planner; changes aren't saved.</p>{% endif %}
 <header class="top">
   <a class="brand" href="{{ u('/') }}" aria-label="Fly overview">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M7 20 Q15 5 25 12"/><circle class="a" cx="7" cy="20" r="2.2"/><circle class="b" cx="25" cy="12" r="2.2"/></svg>

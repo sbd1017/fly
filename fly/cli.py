@@ -6,6 +6,7 @@
   restore-json PATH     load a JSON backup into an EMPTY database
   check                 integrity check, foreign keys, and a Schengen summary
   seed-dev              synthetic travel history for development (refuses to run in production)
+  demo-seed             made-up travel history for the public demo (FLY_DEMO=1 only, empty database only)
 """
 from __future__ import annotations
 
@@ -34,6 +35,7 @@ def main(argv=None) -> None:
     r.add_argument("path")
     sub.add_parser("check")
     sub.add_parser("seed-dev")
+    sub.add_parser("demo-seed")
     args = ap.parse_args(argv)
     s = load_settings()
     db = Database(s.db_path)
@@ -93,6 +95,15 @@ def main(argv=None) -> None:
                 sys.exit("The database already has journeys; use a fresh FLY_DATA_DIR")
             n = seed(conn)
         print(f"Seeded {n} synthetic journeys")
+    elif args.cmd == "demo-seed":
+        if not s.demo:
+            sys.exit("demo-seed runs only with FLY_DEMO=1")
+        from .demo import seed
+        with db.tx() as conn:
+            if conn.execute("SELECT count(*) FROM segments").fetchone()[0] or services.setting(conn, "data_origin"):
+                sys.exit("The database isn't empty; demo-seed needs a fresh FLY_DATA_DIR")
+            n = seed(conn)
+        print(f"Seeded {n} demo journeys")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,8 @@ checker for EU261 / UK261 delay and cancellation compensation too.
 It runs as a small Python web app with a SQLite database. Everything stays on your own server: no map tiles, fonts,
 analytics or flight APIs are fetched from anywhere else.
 
+**Live demo** with eleven years of a made-up traveller (read-only, resets every night): <https://mubar.uk/fly/>
+
 ## Why it exists
 
 The official EES tool tells you your remaining days, but it only knows about stays from when the system started, it
@@ -45,6 +47,10 @@ scripts/dev.sh
 
 Then open http://127.0.0.1:8784/fly/ and enter the passphrase `correct horse battery staple`. The dev server uses
 invented sample trips in `var-dev/`; delete that folder to start again.
+
+`scripts/demo.sh` runs the demo version instead (http://127.0.0.1:8789/fly/): no passphrase, a fresh copy of the
+made-up traveller in `var-demo/` each time, and nothing can be changed. On a server, set `FLY_DEMO=1` and seed an
+empty data folder with `python -m fly.cli demo-seed`; demo mode refuses to open a database with real data in it.
 
 To run it on a server, see [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 

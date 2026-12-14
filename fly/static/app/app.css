@@ -47,6 +47,8 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--display); letter-spacing: -.02em;
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--sch); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; }
+.demo-note { margin: 0; padding: 7px var(--gutter); font-size: 13px; line-height: 1.4; color: var(--ink-2); text-align: center;
+  background: var(--surface-2); border-bottom: 1px solid var(--line); }
 .skip:focus { left: 12px; top: 8px; z-index: 99; background: var(--ink); color: var(--page); padding: 6px 10px; border-radius: 8px; }
 .num, .mono, code, kbd { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .num { font-feature-settings: "tnum" 1; }

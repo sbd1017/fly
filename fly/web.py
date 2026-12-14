@@ -6,6 +6,8 @@ Boundary (``boundary`` middleware, runs before every route):
     it exists: GET -> 303 to /fly/enter, anything else -> 401. No handler runs.
   * Site-login mode (FLY_SITE_AUTH=1): a request that nginx vouches for (the shared secret in X-Fly-Site-Auth, from
     the trusted proxy, with X-Site-User: owner) gets a Fly session without the phrase. Otherwise as above.
+  * Demo mode (FLY_DEMO=1): every visitor gets a session without the phrase, and only the POSTs that calculate
+    without saving are allowed (DEMO_POSTS). The app refuses to start on a database that doesn't hold demo data.
   * Every POST needs a same-site Origin/Referer (when sent) and the session's CSRF token.
   * Every response: strict CSP (scripts, styles, data from this origin only), no-store, noindex, no framing.
 No third-party requests of any kind: map shapes, fonts and scripts are served from /fly/static.
@@ -41,6 +43,8 @@ CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' 
 SPA = re.compile(r"^/(|overview|trips(/\d+)?|flights(/\d+)?|airports/[A-Z]{3}|routes/[A-Z]{3}-[A-Z]{3}|countries/[a-z0-9-]+"
                  r"|map|timeline|calendar(/\d{4})?|schengen(/day/\d{4}-\d{2}-\d{2}|/rules|/report)?|planner|stats"
                  r"|year(/\d{4})?|add|import|inbox(/\d+)?|export|audit|settings|search|review|compensation(/\d+|/rules)?)$")
+# The only POSTs a demo visitor can make: they calculate and show the result, and save nothing.
+DEMO_POSTS = ("/api/planner/simulate", "/api/planner/query", "/api/segments/check", "/api/connections/check")
 RULES = {
     "rule": "90 days in any 180-day period",
     "rule_set": "Schengen short stay (Regulation (EU) 2016/399, Schengen Borders Code, Art. 6)",
@@ -73,8 +77,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     with db.tx() as conn:
         reference.sync(conn)
         origin = services.setting(conn, "data_origin")
-    if settings.is_production and origin == "synthetic":
-        raise SystemExit("Refusing to start in production on a database that contains synthetic data")
+        has_data = conn.execute("SELECT count(*) FROM segments").fetchone()[0] > 0
+    if settings.demo:
+        if origin != "demo" and (has_data or origin):
+            raise SystemExit("Demo mode refuses a database that doesn't hold demo data")
+    elif settings.is_production and origin in ("synthetic", "demo"):
+        raise SystemExit(f"Refusing to start in production on a database that contains {origin} data")
     sessions = auth.Sessions(db, settings.session_idle_minutes, settings.session_absolute_hours)
     limiter = auth.EntranceLimiter(settings.entrance_max_failures, settings.entrance_window_seconds,
                                    settings.entrance_overall_failures)
@@ -99,7 +107,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     app.state.settings, app.state.db = settings, db
     templates = Jinja2Templates(directory=str(HERE / "templates"))
-    templates.env.globals.update(u=lambda p="/": BASE + p, V=STATIC_V, VERSION=VERSION, ENV=settings.env)
+    templates.env.globals.update(u=lambda p="/": BASE + p, V=STATIC_V, VERSION=VERSION, ENV=settings.env,
+                                 DEMO=settings.demo)
     app.mount(BASE + "/static", StaticFiles(directory=str(HERE / "static")), name="static")
 
     # ------------------------------------------------------------ boundary
@@ -169,12 +178,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return headers(PlainTextResponse("Not allowed", status_code=405))
         session = sessions.lookup(request.cookies.get(COOKIE))
         new_cookie = None
-        if session is None and request.method in ("GET", "HEAD") and site_trusted(request):
+        if session is None and request.method in ("GET", "HEAD") and (settings.demo or site_trusted(request)):
             new_cookie, session = sessions.create()
         request.state.session = session
         public = path == ENTRANCE or (path.startswith(ENTRANCE_ASSETS) and ".." not in path)
         if session is None and not public:
             return headers(not_signed_in(request))
+        if request.method == "POST" and settings.demo and path[len(BASE):] not in DEMO_POSTS:
+            return headers(JSONResponse({"error": "This is a demo, so changes aren't saved."}, status_code=403))
         if request.method == "POST":
             limit = settings.max_upload_bytes if path.endswith("/upload") else 2_100_000
             if int(request.headers.get("content-length") or 0) > limit:
