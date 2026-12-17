@@ -12,6 +12,8 @@ analytics or flight APIs are fetched from anywhere else.
 
 **Live demo** with eleven years of a made-up traveller (read-only, resets every night): <https://mubar.uk/fly/>
 
+![The overview page of the demo: a globe of routes flown, 50 of 90 Schengen days used, and totals for flights, airports, countries and distance](docs/demo.png)
+
 ## Why it exists
 
 The official EES tool tells you your remaining days, but it only knows about stays from when the system started, it
